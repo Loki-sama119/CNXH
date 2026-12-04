@@ -1,13 +1,12 @@
 {
-  "name": "nghiep-vu-thu-ky-van-phong",
+  "name": "viet-hoa-writing-practice",
   "version": "1.0.0",
   "private": true,
+  "description": "Luyện viết tiếng Trung qua 8 chủ đề với phản hồi AI",
   "scripts": {
-    "test": "node --test tests/*.test.cjs",
-    "validate": "python verify_questions.py",
-    "build:questions": "python import_questions.py"
+    "start": "node server.js"
   },
-  "devDependencies": {
-    "playwright": "1.62.1"
+  "engines": {
+    "node": ">=20"
   }
 }

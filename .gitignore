@@ -6,7 +6,9 @@ __pycache__/
 *.tmp
 Thumbs.db
 Desktop.ini
-node_modules/
 tests/results/
 playwright-report/
 .venv/
+.env
+node_modules/
+npm-debug.log*

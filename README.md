@@ -1,50 +1,30 @@
-# Ôn tập Nghiệp vụ thư ký văn phòng
+# Việt Hoa · Luyện viết tiếng Trung
 
-Ứng dụng trắc nghiệm ôn thi tương tác phản hồi tức thì xây dựng từ tài liệu chuẩn: `NGHIỆP VỤ THƯ KÝ VP (1).docx`.
+Ứng dụng luyện viết qua 8 chủ đề sơ cấp. Người học đọc bản dịch tiếng Việt, tự viết bằng tiếng Trung, rồi nhận điểm và nhận xét do OpenAI tạo. Bài mẫu chỉ mở sau khi chấm để người học có thể tự luyện trước.
 
-Toàn bộ dữ liệu ngân hàng câu hỏi được chuẩn hóa theo môn **Nghiệp vụ thư ký văn phòng**.
+## Chạy ứng dụng
 
-## Ngân hàng câu hỏi
-
-Ngân hàng gồm tổng cộng **276 câu hỏi trắc nghiệm** (100% dạng 4 lựa chọn A, B, C, D với 1 đáp án đúng chuẩn xác định từ chữ tô đỏ trong văn bản gốc):
-
-- **Bài 1**: 31 câu
-- **Bài 2**: 34 câu
-- **Bài 3**: 30 câu
-- **Bài 4**: 33 câu
-- **Bài 5**: 30 câu
-- **Bài 6**: 30 câu
-- **Bài 7**: 35 câu
-- **Bài 8**: 32 câu
-- **Bài 9**: 21 câu
-
-## Cách sử dụng
-
-1. Mở trực tiếp file `index.html` hoặc nhấp đúp file `run_app.bat`. Ứng dụng chạy ngoại tuyến (offline) hoàn toàn trên trình duyệt, không cần Internet.
-2. Nếu muốn chạy qua Local Server:
-   ```powershell
-   python -m http.server 8080
-   ```
-   Sau đó mở http://localhost:8080 trên trình duyệt.
-
-## Tính năng nổi bật
-- **Phản hồi tức thì**: Chọn phương án là biết ngay Đúng / Sai kèm âm thanh và hiệu ứng sinh động.
-- **Lọc theo bài học**: Chọn luyện tập theo từng bài từ Bài 1 đến Bài 9 hoặc luyện tập tất cả 276 câu.
-- **Xáo trộn câu hỏi & đáp án**: Shuffle ngẫu nhiên giúp tránh học vẹt vị trí đáp án.
-- **Bảng điều hướng câu hỏi**: Bảng câu hỏi trực quan hiển thị trạng thái chưa làm / đúng / sai và nhảy nhanh đến câu bất kỳ.
-- **Ôn lại câu làm sai**: Mục ôn tập và đối chiếu đáp án chi tiết các câu đã chọn sai sau khi hoàn thành.
-- **Lịch sử làm bài & Bảng xếp hạng**: Tự động lưu tiến trình và vinh danh điểm số theo từng phạm vi bài học.
-- **Giao diện hiện đại**: Hỗ trợ chế độ Sáng / Tối (Dark / Light Mode), tương thích hoàn hảo từ di động đến máy tính để bàn.
-
-## Xây dựng và kiểm tra
-
-Yêu cầu Python 3.10+ và Node.js 20+:
+Yêu cầu Node.js 20 trở lên. Mở terminal tại thư mục repo:
 
 ```powershell
-python -m pip install -r requirements.txt
-python import_questions.py
-python verify_questions.py
-python audit_word_coverage.py
-python -m unittest discover -s tests -p "test_*.py" -v
-npm test
+npm start
 ```
+
+Mở địa chỉ `http://127.0.0.1:4173` được in trong terminal. Ứng dụng cần chạy qua máy chủ cục bộ; mở trực tiếp `index.html` sẽ không gọi được API chấm bài.
+
+## Bật chấm bài AI
+
+1. Sao chép `.env.example` thành `.env`.
+2. Điền API key của OpenAI vào `OPENAI_API_KEY` trong `.env`.
+3. Khởi động lại `npm start`.
+
+Có thể đổi model bằng `OPENAI_MODEL` và cổng bằng `PORT`. API key chỉ được đọc bởi máy chủ cục bộ, không được gửi vào mã trình duyệt. Chấm bài cần kết nối Internet và tài khoản OpenAI API có quyền truy cập model cũng như hạn mức sử dụng. Dùng API có thể phát sinh chi phí theo mức giá của OpenAI.
+
+## Tính năng
+
+- 8 chủ đề, bản dịch tiếng Việt, gợi ý từ vựng và đoạn mẫu tiếng Trung.
+- Đếm chữ Hán, tự lưu bản nháp và tiến độ trên trình duyệt hiện tại.
+- Chấm theo nội dung, từ vựng, ngữ pháp và độ tự nhiên; đưa ra lỗi cần sửa và bước luyện tiếp theo.
+- Nhận xét bằng tiếng Việt; bài mẫu được ẩn đến sau khi gửi chấm.
+
+Điểm và góp ý do AI tạo chỉ mang tính tham khảo. Ứng dụng hiện chạy cá nhân trên máy người dùng; trước khi đưa lên mạng cần bổ sung xác thực, giới hạn lượt gọi và cấu hình máy chủ an toàn cho người dùng công khai.
