@@ -180,3 +180,13 @@ body::after {
 @media (max-width: 430px) {
   #topic-list .topic-item { flex-basis: 148px; }
 }
+
+/* Let the topic rail glide with native touch momentum and only soft snapping. */
+@media (max-width: 760px) {
+  #topic-list {
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+    touch-action: pan-x pan-y;
+  }
+  #topic-list .topic-item { scroll-snap-stop: normal; }
+}
