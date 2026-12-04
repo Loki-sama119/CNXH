@@ -84,5 +84,74 @@ body::after {
     font-size: 9px;
   }
 }
-.submission-panel{margin:20px 0;padding:18px;border:1px solid #d9e2d6;border-radius:14px;background:#f6f8f3}.submission-panel[hidden]{display:none}.submission-panel strong{display:block;margin-bottom:7px;color:#2f573f}.submission-panel p{margin:0 0 12px;color:#667064;font-size:14px;line-height:1.6}.submission-panel textarea{display:block;width:100%;min-height:180px;padding:12px;border:1px solid #d9ded5;border-radius:9px;background:#fffefa;color:#343a31;font-family:inherit;font-size:14px;line-height:1.6;resize:vertical}.submission-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}.submission-actions .button{font-size:14px}@media(max-width:760px){.submission-panel{padding:14px}.submission-panel textarea{min-height:220px;font-size:13px}.submission-actions{display:grid;grid-template-columns:1fr 1fr}.submission-actions .button{width:100%;font-size:13px}.action-right .button{font-size:10px;padding:9px 8px}}
-@media(max-width:760px){.action-right{flex-wrap:wrap;justify-content:flex-end}}
+.submission-panel{margin:20px 0;padding:18px;border:1px solid #d9e2d6;border-radius:14px;background:#f6f8f3}
+.submission-panel[hidden]{display:none}
+.submission-panel strong{display:block;margin-bottom:7px;color:#2f573f}
+.submission-panel p{margin:0 0 12px;color:#667064;font-size:14px;line-height:1.6}
+.submission-panel textarea{display:block;width:100%;min-height:180px;padding:12px;border:1px solid #d9ded5;border-radius:9px;background:#fffefa;color:#343a31;font-family:inherit;font-size:14px;line-height:1.6;resize:vertical}
+.submission-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+.submission-actions .button{font-size:14px}
+
+@media(max-width:760px){
+  .topbar{padding:0 16px}
+  .page-shell{padding:25px 12px 18px}
+  .intro{margin:0 0 20px}
+  .intro h1{font-size:clamp(30px,8vw,40px);letter-spacing:-1.2px}
+  .intro-copy{font-size:14px;line-height:1.55}
+  .course-progress{max-width:none}
+  .workspace{gap:10px}
+  .topic-panel{padding:12px 10px}
+  .panel-heading{font-size:11px}
+  .topic-list{gap:8px;padding:2px 1px 8px;scroll-snap-type:x mandatory}
+  .topic-item{min-width:160px;min-height:48px;scroll-snap-align:start}
+  .topic-item-title{font-size:13px}
+  .lesson{padding:20px 16px;border-radius:12px}
+  .lesson h2{font-size:24px;margin-bottom:14px}
+  .prompt-card{padding:15px;border-radius:10px}
+  .prompt-heading{align-items:flex-start}
+  .prompt-heading strong{font-size:15px}
+  .prompt-heading div>span{font-size:13px;line-height:1.45}
+  .translation{font-size:15px;line-height:1.8}
+  .vocab-label{font-size:11px}
+  .vocab-list{gap:7px}
+  .vocab-chip{min-height:38px;padding:7px 9px}
+  .vocab-chip strong{font-size:13px}
+  .vocab-chip span{font-size:12px}
+  .writing-heading{margin-top:18px}
+  .writing-heading label{font-size:15px}
+  .writing-heading>span{font-size:12px}
+  .editor-wrap textarea{min-height:250px;padding:15px;font-size:20px;line-height:1.8}
+  .editor-footer{min-height:42px;height:auto;padding:8px 10px;font-size:11px;gap:8px;flex-wrap:wrap}
+  .autosave{font-size:11px}
+  .sample-answer summary{font-size:14px;min-height:42px;display:flex;align-items:center}
+  .sample-answer p{font-size:20px;line-height:1.8}
+  .submission-panel{padding:15px;border-radius:12px}
+  .submission-panel strong{font-size:16px}
+  .submission-panel p{font-size:14px}
+  .submission-panel textarea{min-height:220px;font-size:14px}
+  .submission-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .submission-actions .button{width:100%;min-height:46px;justify-content:center;font-size:14px}
+  .lesson-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .action-right{display:contents}
+  #submit-button{grid-column:1/-1;grid-row:1;min-height:50px;justify-content:center;font-size:15px}
+  #sample-button{grid-column:1;grid-row:2;min-height:46px;justify-content:center;font-size:13px}
+  #complete-button{grid-column:2;grid-row:2;min-height:46px;justify-content:center;font-size:13px}
+  #previous-button{grid-column:1;grid-row:3;min-height:44px;font-size:13px}
+  #previous-button span{font-size:13px}
+  #next-button{grid-column:2;grid-row:3;min-height:44px;justify-content:center;font-size:13px}
+  #next-button span{font-size:13px}
+  .clear-button{grid-column:1/-1;grid-row:4;display:block;min-height:40px;font-size:13px}
+  .page-footer{font-size:12px}
+}
+
+@media(max-width:430px){
+  .topbar{height:60px}
+  .page-shell{padding:20px 10px 16px}
+  .lesson{padding:18px 13px}
+  .topic-item{min-width:148px}
+  .translation{font-size:14px}
+  .vocab-chip span{font-size:11px}
+  .editor-wrap textarea{min-height:230px;font-size:19px}
+  .editor-footer{justify-content:flex-start}
+  .action-right{gap:0}
+}
