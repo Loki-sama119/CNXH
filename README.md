@@ -1,6 +1,6 @@
 # Việt Hoa · Luyện viết tiếng Trung
 
-Trang luyện viết 8 chủ đề sơ cấp. Người học đọc gợi ý tiếng Việt, viết bằng tiếng Trung, rồi nhận nhận xét từ OpenAI. Trang này được xuất bản tĩnh bằng GitHub Pages; không cần máy chủ Node.
+Trang luyện viết 8 chủ đề sơ cấp. Người học đọc gợi ý tiếng Việt, viết bằng tiếng Trung, rồi nhận nhận xét từ OpenAI. Trang này được xuất bản tĩnh bằng GitHub Pages; không cần máy chủ Node. Giao diện dùng Times New Roman và nền chuyển động tạo bằng CSS, không tải thư viện font ngoài.
 
 ## Mở trang
 

@@ -30,7 +30,7 @@ jobs:
       - name: Prepare static files
         run: |
           mkdir -p dist
-          cp index.html script.js style.css topics.js dist/
+          cp index.html script.js style.css site-overrides.css topics.js dist/
           touch dist/.nojekyll
 
       - name: Upload site artifact
