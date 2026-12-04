@@ -12,7 +12,7 @@
 <body>
   <header class="topbar">
     <a class="wordmark" href="#top" aria-label="Trang chủ"><span class="brand-mark">文</span><span>viet<span class="brand-dot">.</span>hoa</span></a>
-    <div class="topbar-right"><span class="course-label">GÓC LUYỆN VIẾT</span><span class="ai-status">AI MIỄN PHÍ</span><button class="help-button" id="help-button" type="button" aria-label="Cách tính điểm">?</button></div>
+    <div class="topbar-right"><span class="course-label">GÓC LUYỆN VIẾT</span><span class="ai-status">TỰ LUYỆN</span><button class="help-button" id="help-button" type="button" aria-label="Cách luyện tập">?</button></div>
   </header>
 
   <main id="top" class="page-shell">
@@ -47,16 +47,15 @@
         <div class="editor-wrap"><textarea id="answer" lang="zh" placeholder="在这里写下你的中文……" spellcheck="false" maxlength="5000"></textarea><div class="editor-footer"><span>Gõ hoặc dán bài viết tiếng Trung của bạn</span><span class="autosave"><i></i> Tự lưu trên thiết bị</span></div></div>
 
         <div id="error-message" class="error-message" role="alert" hidden></div>
-        <div id="feedback" class="feedback-card" hidden></div>
+        <details id="sample-answer" class="sample-answer" hidden><summary>Xem bài mẫu tiếng Trung</summary><p id="sample-text" lang="zh"></p></details>
 
-        <div class="lesson-actions"><button id="previous-button" class="button button-secondary" type="button">← <span>Chủ đề trước</span></button><div class="action-right"><button id="clear-button" class="clear-button" type="button">Xóa bài</button><button id="grade-button" class="button button-primary" type="button"><span id="grade-label">Chấm bài bằng AI</span><span class="button-arrow">↗</span></button><button id="next-button" class="button button-secondary next-button" type="button"><span>Chủ đề tiếp</span> →</button></div></div>
+        <div class="lesson-actions"><button id="previous-button" class="button button-secondary" type="button">← <span>Chủ đề trước</span></button><div class="action-right"><button id="clear-button" class="clear-button" type="button">Xóa bài</button><button id="sample-button" class="button button-secondary" type="button" disabled>Xem bài mẫu</button><button id="complete-button" class="button button-primary" type="button" disabled>Đánh dấu đã luyện</button><button id="next-button" class="button button-secondary next-button" type="button"><span>Chủ đề tiếp</span> →</button></div></div>
       </section>
     </div>
 
     <footer class="page-footer"><span>HỌC CHẬM MÀ CHẮC</span><span>一字一句，慢慢进步。</span></footer>
   </main>
-  <dialog id="help-dialog" class="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Đóng">×</button><span class="eyebrow">CÁCH LUYỆN TẬP</span><h2>Viết trước, xem mẫu sau.</h2><p>Chọn một chủ đề, đọc bản dịch tiếng Việt và tự viết lại bằng tiếng Trung. AI sẽ nhận xét độ đầy đủ, từ vựng, ngữ pháp và cách diễn đạt; điểm số chỉ mang tính tham khảo.</p><p>Bài mẫu tiếng Trung chỉ hiện sau khi bạn chấm bài để bạn có thể tự luyện trước.</p><p>Phần chấm dùng quota miễn phí tối đa 10.000 Neurons/ngày của Cloudflare Workers AI. Trên gói Workers Free, chấm bài tạm dừng khi hết quota và hoạt động lại sau khi quota làm mới. Không nâng cấp lên Workers Paid nếu bạn không muốn phát sinh phí.</p><button class="button button-primary dialog-ok">Đã hiểu</button></form></dialog>
-  <script src="worker-config.js"></script>
+  <dialog id="help-dialog" class="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Đóng">×</button><span class="eyebrow">CÁCH LUYỆN TẬP</span><h2>Tự viết, rồi đối chiếu.</h2><p>Chọn một chủ đề và viết lại bằng tiếng Trung. Khi bài đạt ít nhất 150 chữ Hán, bạn có thể xem đoạn mẫu và đánh dấu chủ đề đã luyện.</p><p>Bài viết được lưu trên thiết bị của bạn. Trang không gửi bài viết tới dịch vụ AI.</p><button class="button button-primary dialog-ok">Đã hiểu</button></form></dialog>
   <script src="topics.js"></script>
   <script src="script.js"></script>
 </body>
