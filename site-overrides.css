@@ -99,7 +99,8 @@ body::after {
   .intro h1{font-size:clamp(30px,8vw,40px);letter-spacing:-1.2px}
   .intro-copy{font-size:14px;line-height:1.55}
   .course-progress{max-width:none}
-  .workspace{gap:10px}
+  .workspace{width:100%;min-width:0;gap:10px}
+  .topic-panel,.lesson{width:100%;min-width:0}
   .topic-panel{padding:12px 10px}
   .panel-heading{font-size:11px}
   .topic-list{gap:8px;padding:2px 1px 8px;scroll-snap-type:x mandatory}
@@ -108,10 +109,11 @@ body::after {
   .lesson{padding:20px 16px;border-radius:12px}
   .lesson h2{font-size:24px;margin-bottom:14px}
   .prompt-card{padding:15px;border-radius:10px}
-  .prompt-heading{align-items:flex-start}
+  .prompt-heading{align-items:flex-start;min-width:0}
+  .prompt-heading div{flex:1;min-width:0}
   .prompt-heading strong{font-size:15px}
-  .prompt-heading div>span{font-size:13px;line-height:1.45}
-  .translation{font-size:15px;line-height:1.8}
+  .prompt-heading div>span{font-size:13px;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+  .translation{font-size:15px;line-height:1.8;overflow-wrap:anywhere}
   .vocab-label{font-size:11px}
   .vocab-list{gap:7px}
   .vocab-chip{min-height:38px;padding:7px 9px}
