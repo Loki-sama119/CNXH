@@ -44,6 +44,36 @@
       elements.list.append(button);
     });
   }
+  let topicTouch = null;
+  let ignoreTopicClickUntil = 0;
+  elements.list.addEventListener("touchstart", event => {
+    if (event.touches.length !== 1) { topicTouch = null; return; }
+    const touch = event.touches[0];
+    topicTouch = { x: touch.clientX, y: touch.clientY, scrollLeft: elements.list.scrollLeft, dragging: false };
+  }, { passive: true });
+  elements.list.addEventListener("touchmove", event => {
+    if (!topicTouch || event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    const dx = touch.clientX - topicTouch.x;
+    const dy = touch.clientY - topicTouch.y;
+    if (Math.abs(dx) > Math.abs(dy) + 4) {
+      if (event.cancelable) event.preventDefault();
+      if (Math.abs(dx) > 7) topicTouch.dragging = true;
+      elements.list.scrollLeft = topicTouch.scrollLeft - dx;
+    }
+  }, { passive: false });
+  const finishTopicTouch = () => {
+    if (topicTouch?.dragging) ignoreTopicClickUntil = Date.now() + 400;
+    topicTouch = null;
+  };
+  elements.list.addEventListener("touchend", finishTopicTouch, { passive: true });
+  elements.list.addEventListener("touchcancel", finishTopicTouch, { passive: true });
+  elements.list.addEventListener("click", event => {
+    if (Date.now() < ignoreTopicClickUntil) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
   function updateEditorState() {
     const count = hanCount(elements.answer.value);
     elements.count.textContent = `${count} / 150 chữ Hán${count >= 150 ? " · Đủ để xem mẫu" : ""}`;
