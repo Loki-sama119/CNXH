@@ -14,7 +14,7 @@
 <body>
   <header class="topbar">
     <a class="wordmark" href="#top" aria-label="Trang chủ"><span class="brand-mark">文</span><span>viet<span class="brand-dot">.</span>hoa</span></a>
-    <div class="topbar-right"><span class="course-label">GÓC LUYỆN VIẾT</span><button class="help-button" id="help-button" type="button" aria-label="Cách tính điểm">?</button></div>
+    <div class="topbar-right"><span class="course-label">GÓC LUYỆN VIẾT</span><button class="key-button" id="api-key-button" type="button">Thiết lập AI</button><button class="help-button" id="help-button" type="button" aria-label="Cách tính điểm">?</button></div>
   </header>
 
   <main id="top" class="page-shell">
@@ -58,6 +58,20 @@
     <footer class="page-footer"><span>HỌC CHẬM MÀ CHẮC</span><span>一字一句，慢慢进步。</span></footer>
   </main>
   <dialog id="help-dialog" class="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Đóng">×</button><span class="eyebrow">CÁCH LUYỆN TẬP</span><h2>Viết trước, xem mẫu sau.</h2><p>Chọn một chủ đề, đọc bản dịch tiếng Việt và tự viết lại bằng tiếng Trung. AI sẽ nhận xét độ đầy đủ, từ vựng, ngữ pháp và cách diễn đạt; điểm số chỉ mang tính tham khảo.</p><p>Bài mẫu tiếng Trung chỉ hiện sau khi bạn chấm bài để bạn có thể tự luyện trước.</p><button class="button button-primary dialog-ok">Đã hiểu</button></form></dialog>
+  <dialog id="api-key-dialog" class="help-dialog key-dialog" aria-labelledby="key-dialog-title">
+    <div class="key-dialog-content">
+      <button class="dialog-close" id="key-dialog-close" type="button" aria-label="Đóng">×</button>
+      <span class="eyebrow">KẾT NỐI OPENAI</span>
+      <h2 id="key-dialog-title">Thiết lập chấm bài AI</h2>
+      <p>Nhập API key cá nhân của bạn. Key chỉ nằm trong bộ nhớ của tab này và bị xóa khi đóng tab; trang không lưu key vào thiết bị hay gửi key đến repo.</p>
+      <div class="key-warning"><strong>Lưu ý về bảo mật</strong><span>Trang GitHub Pages chạy trong trình duyệt nên key được dùng trực tiếp từ đây. Chỉ nhập key trên thiết bị đáng tin cậy, không chia sẻ key; nên tạo key riêng và đặt giới hạn chi tiêu. Chi phí API được tính riêng với gói ChatGPT.</span></div>
+      <a class="key-create-link" href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer">Mở trang quản lý API key ↗</a>
+      <label class="key-label" for="api-key-input">API key cá nhân</label>
+      <input id="api-key-input" class="key-input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-…">
+      <p id="api-key-status" class="key-status">Chưa thiết lập cho tab này</p>
+      <div class="key-actions"><button id="clear-api-key" class="button button-secondary" type="button">Xóa key</button><button id="save-api-key" class="button button-primary" type="button">Lưu trong tab này</button></div>
+    </div>
+  </dialog>
   <script src="topics.js"></script>
   <script src="script.js"></script>
 </body>

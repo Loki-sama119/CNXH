@@ -1,30 +1,19 @@
 # Việt Hoa · Luyện viết tiếng Trung
 
-Ứng dụng luyện viết qua 8 chủ đề sơ cấp. Người học đọc bản dịch tiếng Việt, tự viết bằng tiếng Trung, rồi nhận điểm và nhận xét do OpenAI tạo. Bài mẫu chỉ mở sau khi chấm để người học có thể tự luyện trước.
+Trang luyện viết 8 chủ đề sơ cấp. Người học đọc gợi ý tiếng Việt, viết bằng tiếng Trung, rồi nhận nhận xét từ OpenAI. Trang này được xuất bản tĩnh bằng GitHub Pages; không cần máy chủ Node.
 
-## Chạy ứng dụng
+## Mở trang
 
-Yêu cầu Node.js 20 trở lên. Mở terminal tại thư mục repo:
+Sau khi GitHub Actions hoàn tất, truy cập:
 
-```powershell
-npm start
-```
+<https://loki-sama119.github.io/CNXH/>
 
-Mở địa chỉ `http://127.0.0.1:4173` được in trong terminal. Ứng dụng cần chạy qua máy chủ cục bộ; mở trực tiếp `index.html` sẽ không gọi được API chấm bài.
+## Thiết lập chấm AI
 
-## Bật chấm bài AI
+Mỗi người dùng cần API key riêng từ [OpenAI Platform](https://platform.openai.com/api-keys). Bấm **Thiết lập AI**, nhập key, rồi chấm bài. Key chỉ được giữ trong bộ nhớ tab đang mở, không lưu vào repo hoặc `localStorage`; đóng tab sẽ xóa key. Bài viết được gửi trực tiếp đến OpenAI để chấm.
 
-1. Sao chép `.env.example` thành `.env`.
-2. Điền API key của OpenAI vào `OPENAI_API_KEY` trong `.env`.
-3. Khởi động lại `npm start`.
+**Bảo mật:** Vì trang tĩnh gọi API ngay từ trình duyệt, key được sử dụng ở phía client. OpenAI khuyến nghị không đặt API key trong trình duyệt. Chỉ dùng key cá nhân trên thiết bị đáng tin cậy; hãy tạo key riêng cho dự án và thiết lập hạn mức chi tiêu. Không dùng một key chung cho mọi người. Chi phí API tách riêng với gói ChatGPT.
 
-Có thể đổi model bằng `OPENAI_MODEL` và cổng bằng `PORT`. API key chỉ được đọc bởi máy chủ cục bộ, không được gửi vào mã trình duyệt. Chấm bài cần kết nối Internet và tài khoản OpenAI API có quyền truy cập model cũng như hạn mức sử dụng. Dùng API có thể phát sinh chi phí theo mức giá của OpenAI.
+## Xuất bản
 
-## Tính năng
-
-- 8 chủ đề, bản dịch tiếng Việt, gợi ý từ vựng và đoạn mẫu tiếng Trung.
-- Đếm chữ Hán, tự lưu bản nháp và tiến độ trên trình duyệt hiện tại.
-- Chấm theo nội dung, từ vựng, ngữ pháp và độ tự nhiên; đưa ra lỗi cần sửa và bước luyện tiếp theo.
-- Nhận xét bằng tiếng Việt; bài mẫu được ẩn đến sau khi gửi chấm.
-
-Điểm và góp ý do AI tạo chỉ mang tính tham khảo. Ứng dụng hiện chạy cá nhân trên máy người dùng; trước khi đưa lên mạng cần bổ sung xác thực, giới hạn lượt gọi và cấu hình máy chủ an toàn cho người dùng công khai.
+Workflow `.github/workflows/deploy-pages.yml` tự đưa giao diện lên GitHub Pages mỗi khi có thay đổi trên nhánh `main`. Nếu GitHub báo Pages chưa bật, vào **Settings → Pages**, chọn **GitHub Actions** trong mục **Build and deployment → Source**.
