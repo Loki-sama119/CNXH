@@ -12,7 +12,7 @@
       "name": "GRADE_LIMITER",
       "namespace_id": "918270226041",
       "simple": {
-        "limit": 5,
+        "limit": 1,
         "period": 60
       }
     }

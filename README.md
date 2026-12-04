@@ -2,15 +2,15 @@
 
 Trang luyện viết 8 chủ đề sơ cấp, giao diện tĩnh trên GitHub Pages và một Cloudflare Worker riêng để chấm bài. Layout hỗ trợ điện thoại: danh sách chủ đề cuộn ngang, vùng viết dùng toàn chiều rộng và nút bấm dễ chạm.
 
-## Chấm bài miễn phí
+## Chấm bài trong quota miễn phí
 
-Worker gọi `@cf/google/gemma-4-26b-a4b-it` qua Workers AI binding. Cloudflare hiện cấp 10.000 Neurons mỗi ngày miễn phí cho Workers AI; quota này dùng chung trong tài khoản và có thể hết trước khi hết ngày. Có giới hạn phụ 5 bài/phút cho mỗi IP để giảm spam. Điểm và nhận xét do AI tạo nên có thể sai.
+Worker gọi `@cf/google/gemma-4-26b-a4b-it` qua Workers AI binding. Cloudflare cấp 10.000 Neurons/ngày miễn phí trên gói Workers Free; đây là quota dùng chung toàn tài khoản. Trên gói Free, yêu cầu AI bị từ chối khi quota ngày hết. Nếu nâng tài khoản lên Workers Paid, phần dùng vượt quota miễn phí có thể bị tính phí. Để không phát sinh phí AI, giữ tài khoản ở gói Workers Free và không bật Workers Paid. Ứng dụng chỉ gửi bài từ 150 chữ Hán, giới hạn mỗi địa chỉ IP một lượt/phút, và dừng nếu Cloudflare hết quota miễn phí. Điểm và nhận xét do AI tạo nên có thể sai.
 
 ## Bật triển khai Worker và GitHub Pages
 
 GitHub Pages chỉ phục vụ giao diện tĩnh; Worker cần được triển khai riêng. Để dùng GitHub Actions tự triển khai cả hai:
 
-1. Tạo tài khoản Cloudflare Free và bật Workers AI cùng `workers.dev`.
+1. Dùng tài khoản Cloudflare ở gói **Workers Free**; bật Workers AI và `workers.dev`, không nâng cấp lên Workers Paid.
 2. Trong Cloudflare, tạo API token có quyền **Edit Cloudflare Workers**, giới hạn vào đúng tài khoản. Lấy **Account ID** trong dashboard.
 3. Trong GitHub repo, vào **Settings → Secrets and variables → Actions** và thêm repository secrets:
    - `CLOUDFLARE_API_TOKEN`

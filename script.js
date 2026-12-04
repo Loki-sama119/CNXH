@@ -21,7 +21,7 @@
   }
   function updateCount() {
     const count = (elements.answer.value.match(/\p{Script=Han}/gu) || []).length;
-    elements.count.textContent = `${count} / 150 chữ Hán`;
+    elements.count.textContent = `${count} / 150 chữ Hán${count >= 150 ? " · Đủ để chấm" : ""}`;
   }
   function updateProgress() {
     const complete = Object.keys(statuses).filter(id => statuses[id]?.graded).length;
@@ -88,7 +88,8 @@
       return;
     }
     if (!answer) { elements.error.textContent = "Bạn hãy viết bài trước khi gửi chấm nhé."; elements.error.hidden = false; elements.answer.focus(); return; }
-    if (!/\p{Script=Han}/u.test(answer)) { elements.error.textContent = "Bài viết chưa có chữ Hán. Hãy nhập bài bằng tiếng Trung rồi thử lại."; elements.error.hidden = false; elements.answer.focus(); return; }
+    const hanCount = (answer.match(/\p{Script=Han}/gu) || []).length;
+    if (hanCount < 150) { elements.error.textContent = `Bài viết hiện có ${hanCount} chữ Hán. Hãy viết ít nhất 150 chữ Hán rồi gửi chấm nhé.`; elements.error.hidden = false; elements.answer.focus(); return; }
     busy = true; elements.grade.disabled = true; elements.gradeLabel.textContent = "Đang đọc bài viết…";
     try {
       const topic = topics[current];

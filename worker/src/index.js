@@ -100,8 +100,9 @@ export default {
     const translation = safeText(body.translation, 3000);
     const sample = safeText(body.sample, 3000);
     const answer = safeText(body.answer, 5000);
-    if (!topicTitle || !translation || !sample || !answer || !/\p{Script=Han}/u.test(answer)) {
-      return json({ error: "Hãy kiểm tra chủ đề và bài viết tiếng Trung rồi thử lại." }, 400, origin);
+    const hanCount = (answer.match(/\p{Script=Han}/gu) || []).length;
+    if (!topicTitle || !translation || !sample || !answer || hanCount < 150) {
+      return json({ error: "Bài viết cần có ít nhất 150 chữ Hán. Hãy viết thêm rồi gửi chấm nhé." }, 400, origin);
     }
 
     const ip = request.headers.get("CF-Connecting-IP") || "anonymous";
@@ -115,7 +116,7 @@ export default {
           { role: "system", content: INSTRUCTIONS },
           { role: "user", content: prompt }
         ],
-        max_tokens: 1200,
+        max_tokens: 900,
         temperature: 0.2
       });
       const feedback = normalizeFeedback(parseModelOutput(result));
