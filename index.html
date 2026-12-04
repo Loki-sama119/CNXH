@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ef">
-  <meta name="description" content="Luyện viết tiếng Trung qua 8 chủ đề. Viết lại bản dịch tiếng Việt và nhận góp ý từ AI.">
+  <meta name="description" content="Luyện viết tiếng Trung qua 8 chủ đề, tự lưu bài và gửi gói bài làm sang ChatGPT để nhận nhận xét.">
   <title>Luyện viết tiếng Trung · 8 chủ đề</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="site-overrides.css">
@@ -48,14 +48,20 @@
 
         <div id="error-message" class="error-message" role="alert" hidden></div>
         <details id="sample-answer" class="sample-answer" hidden><summary>Xem bài mẫu tiếng Trung</summary><p id="sample-text" lang="zh"></p></details>
+        <section id="submission-panel" class="submission-panel" hidden aria-live="polite">
+          <strong id="submission-status">Bài đã lưu trên thiết bị.</strong>
+          <p>Dán nội dung đã sao chép vào ChatGPT rồi bấm gửi để nhận nhận xét. Bài chỉ được gửi khi bạn tự dán và gửi trong ChatGPT.</p>
+          <textarea id="submission-package" readonly aria-label="Nội dung yêu cầu chấm bài đã đóng gói"></textarea>
+          <div class="submission-actions"><button id="copy-package-button" class="button button-secondary" type="button">Sao chép lại</button><button id="open-chatgpt-button" class="button button-primary" type="button">Mở ChatGPT</button></div>
+        </section>
 
-        <div class="lesson-actions"><button id="previous-button" class="button button-secondary" type="button">← <span>Chủ đề trước</span></button><div class="action-right"><button id="clear-button" class="clear-button" type="button">Xóa bài</button><button id="sample-button" class="button button-secondary" type="button" disabled>Xem bài mẫu</button><button id="complete-button" class="button button-primary" type="button" disabled>Đánh dấu đã luyện</button><button id="next-button" class="button button-secondary next-button" type="button"><span>Chủ đề tiếp</span> →</button></div></div>
+        <div class="lesson-actions"><button id="previous-button" class="button button-secondary" type="button">← <span>Chủ đề trước</span></button><div class="action-right"><button id="clear-button" class="clear-button" type="button">Xóa bài</button><button id="sample-button" class="button button-secondary" type="button" disabled>Xem bài mẫu</button><button id="submit-button" class="button button-primary" type="button" disabled>Nộp để kiểm tra</button><button id="complete-button" class="button button-secondary" type="button" disabled>Đánh dấu đã luyện</button><button id="next-button" class="button button-secondary next-button" type="button"><span>Chủ đề tiếp</span> →</button></div></div>
       </section>
     </div>
 
     <footer class="page-footer"><span>HỌC CHẬM MÀ CHẮC</span><span>一字一句，慢慢进步。</span></footer>
   </main>
-  <dialog id="help-dialog" class="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Đóng">×</button><span class="eyebrow">CÁCH LUYỆN TẬP</span><h2>Tự viết, rồi đối chiếu.</h2><p>Chọn một chủ đề và viết lại bằng tiếng Trung. Khi bài đạt ít nhất 150 chữ Hán, bạn có thể xem đoạn mẫu và đánh dấu chủ đề đã luyện.</p><p>Bài viết được lưu trên thiết bị của bạn. Trang không gửi bài viết tới dịch vụ AI.</p><button class="button button-primary dialog-ok">Đã hiểu</button></form></dialog>
+  <dialog id="help-dialog" class="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Đóng">×</button><span class="eyebrow">CÁCH LUYỆN TẬP</span><h2>Tự viết, rồi đối chiếu.</h2><p>Chọn một chủ đề và viết lại bằng tiếng Trung. Khi bài đạt ít nhất 150 chữ Hán, bạn có thể xem đoạn mẫu, đánh dấu chủ đề đã luyện hoặc đóng gói bài gửi ChatGPT.</p><p>Bài được lưu trên thiết bị. Trang không tự gửi bài đi; khi bạn bấm nộp, nó chỉ sao chép nội dung và mở ChatGPT. Bạn tự dán rồi gửi.</p><button class="button button-primary dialog-ok">Đã hiểu</button></form></dialog>
   <script src="topics.js"></script>
   <script src="script.js"></script>
 </body>

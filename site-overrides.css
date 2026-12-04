@@ -84,3 +84,5 @@ body::after {
     font-size: 9px;
   }
 }
+.submission-panel{margin:20px 0;padding:18px;border:1px solid #d9e2d6;border-radius:14px;background:#f6f8f3}.submission-panel[hidden]{display:none}.submission-panel strong{display:block;margin-bottom:7px;color:#2f573f}.submission-panel p{margin:0 0 12px;color:#667064;font-size:14px;line-height:1.6}.submission-panel textarea{display:block;width:100%;min-height:180px;padding:12px;border:1px solid #d9ded5;border-radius:9px;background:#fffefa;color:#343a31;font-family:inherit;font-size:14px;line-height:1.6;resize:vertical}.submission-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}.submission-actions .button{font-size:14px}@media(max-width:760px){.submission-panel{padding:14px}.submission-panel textarea{min-height:220px;font-size:13px}.submission-actions{display:grid;grid-template-columns:1fr 1fr}.submission-actions .button{width:100%;font-size:13px}.action-right .button{font-size:10px;padding:9px 8px}}
+@media(max-width:760px){.action-right{flex-wrap:wrap;justify-content:flex-end}}
