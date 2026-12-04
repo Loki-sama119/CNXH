@@ -190,3 +190,16 @@ body::after {
   }
   #topic-list .topic-item { scroll-snap-stop: normal; }
 }
+
+/* Prioritize horizontal touch movement for the topic rail on mobile Safari. */
+@media (max-width: 760px) {
+  #topic-list {
+    touch-action: pan-x;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    scrollbar-width: thin;
+  }
+  #topic-list::-webkit-scrollbar { display: block; height: 3px; }
+  #topic-list::-webkit-scrollbar-thumb { background: #b7c8b4; border-radius: 4px; }
+  #topic-list .topic-item { flex: 0 0 148px; }
+}
