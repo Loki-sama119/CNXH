@@ -157,3 +157,26 @@ body::after {
   .editor-footer{justify-content:flex-start}
   .action-right{gap:0}
 }
+
+/* Keep every topic reachable by horizontal touch swipe on phones. */
+@media (max-width: 760px) {
+  #topic-list {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x;
+    scroll-padding-inline: 10px;
+    scrollbar-width: none;
+  }
+  #topic-list::-webkit-scrollbar { display: none; }
+  #topic-list .topic-item { flex: 0 0 160px; }
+}
+
+@media (max-width: 430px) {
+  #topic-list .topic-item { flex-basis: 148px; }
+}
