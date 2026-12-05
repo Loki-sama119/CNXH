@@ -13,6 +13,7 @@
   const storageKey = "viethoa-exam-drafts";
   let current = exams[0];
   let isChecked = false;
+  let expectedChoices = {};
 
   function readDrafts() {
     try { return JSON.parse(localStorage.getItem(storageKey)) || {}; } catch { return {}; }
@@ -36,75 +37,100 @@
     if (text !== undefined) el.textContent = text;
     return el;
   }
-  function card(number, heading, description) {
+  function card(number, heading, help) {
     const article = node("article", "exam-question");
     const top = node("div", "exam-question-top");
     top.append(node("span", "exam-question-number", String(number).padStart(2, "0")));
     top.append(node("h3", "", heading));
     article.append(top);
-    if (description) article.append(node("p", "exam-question-help", description));
+    if (help) article.append(node("p", "exam-question-help", help));
     return article;
   }
-  function mark(key, correct, answerText) {
-    const field = questionRoot.querySelector(`[data-answer-key="${key}"]`);
-    const holder = field?.closest(".exam-answer-wrap") || field?.closest(".exam-option-list")?.parentElement;
-    if (!holder) return;
-    holder.querySelector(".exam-answer-feedback")?.remove();
-    const feedback = node("p", `exam-answer-feedback ${correct ? "is-correct" : "is-wrong"}`,
-      correct ? "Đúng" : `Chưa đúng · Đáp án: ${answerText}`);
-    holder.append(feedback);
-  }
-  questionRoot.addEventListener("input", () => {
-    if (isChecked) { results.hidden = true; isChecked = false; }
-  });
   function hanCount(value) { return (value.match(/\p{Script=Han}/gu) || []).length; }
+  function normalizeSentence(value) {
+    return value.replace(/\s+/gu, "").replace(/[？?]/gu, "?").replace(/[。．]/gu, ".");
+  }
+  function addOptions(question, key, saved, seed) {
+    const sub = node("div", "exam-subquestion");
+    sub.append(node("p", "exam-question-prompt", question.question));
+    const options = node("div", "exam-option-list");
+    const shift = question.options.length ? seed % question.options.length : 0;
+    const displayed = question.options.map((_, index) => question.options[(index + shift) % question.options.length]);
+    expectedChoices[key] = (question.answer - shift + question.options.length) % question.options.length;
+    displayed.forEach((option, index) => {
+      const label = node("label", "exam-option");
+      const input = document.createElement("input");
+      input.type = "radio"; input.name = key; input.value = String(index);
+      input.dataset.answerKey = key;
+      input.checked = saved[key] === input.value;
+      label.append(input, node("span", "", option));
+      options.append(label);
+    });
+    sub.append(options);
+    return sub;
+  }
+  function renderChoiceSection(number, heading, help, questions, prefix, saved, passage, seedBase) {
+    const section = card(number, heading, help);
+    if (passage) section.append(node("p", "exam-reading-passage", passage));
+    questions.forEach((question, index) => section.append(addOptions(question, `${prefix}-${index}`, saved, seedBase + index)));
+    return section;
+  }
   function render() {
     if (!current) return;
     isChecked = false;
-    results.hidden = true;
-    results.replaceChildren();
+    results.hidden = true; results.replaceChildren();
     essayPanel.hidden = true;
-    $("exam-lesson-note").textContent = current.lessons;
+    $("exam-lesson-note").textContent = `${current.level} · ${current.lessons}`;
     const saved = draftFor();
+    expectedChoices = {};
+    const examIndex = exams.indexOf(current);
     questionRoot.replaceChildren();
 
-    current.reading.forEach((item, index) => {
-      const number = index + 1;
-      const section = card(number, "Đọc hiểu · Chọn đáp án", "Đọc đoạn hội thoại hoặc đoạn văn, sau đó chọn một đáp án.");
-      section.append(node("p", "exam-reading-passage", item.passage));
-      section.append(node("p", "exam-question-prompt", item.question));
-      const options = node("div", "exam-option-list");
-      item.options.forEach((option, optionIndex) => {
-        const label = node("label", "exam-option");
-        const input = document.createElement("input");
-        input.type = "radio"; input.name = `read-${index}`; input.value = String(optionIndex);
-        input.dataset.answerKey = `read-${index}`;
-        input.checked = saved[input.dataset.answerKey] === input.value;
-        label.append(input, node("span", "", option));
-        options.append(label);
-      });
-      section.append(options); questionRoot.append(section);
-    });
+    questionRoot.append(renderChoiceSection(
+      1, "Đọc hiểu · Chọn đáp án",
+      `Đọc đoạn văn rồi chọn đáp án đúng (${current.reading.questions.length} câu).`,
+      current.reading.questions, "read", saved, current.reading.passage, examIndex
+    ));
+    questionRoot.append(renderChoiceSection(
+      2, "Đọc tình huống · Chọn câu đáp phù hợp",
+      `Đọc câu hỏi hoặc lời thoại rồi chọn câu đáp tự nhiên (${current.response.length} câu).`,
+      current.response, "response", saved, examIndex + 1
+    ));
 
-    const fillSection = card(3, "Điền từ", "Điền từ còn thiếu theo từ vựng và mẫu câu đã học.");
+    const fillSection = card(3, "Điền từ", `Chọn từ thích hợp để hoàn thành mỗi câu (${current.fill.length} câu).`);
     current.fill.forEach((item, index) => {
       const row = node("div", "exam-fill-row");
       row.append(node("span", "exam-fill-sentence", item.sentence));
       const wrap = node("div", "exam-answer-wrap");
-      const input = document.createElement("input");
-      input.type = "text"; input.autocomplete = "off"; input.lang = "zh";
-      input.className = "exam-short-answer"; input.dataset.answerKey = `fill-${index}`;
-      input.value = saved[input.dataset.answerKey] || "";
-      input.setAttribute("aria-label", `Câu 3, chỗ trống ${index + 1}`);
-      wrap.append(input, node("small", "exam-hint", item.hint)); row.append(wrap); fillSection.append(row);
+      const select = document.createElement("select");
+      select.className = "exam-short-answer"; select.dataset.answerKey = `fill-${index}`;
+      select.setAttribute("aria-label", `Câu 3, chỗ trống ${index + 1}`);
+      const placeholder = document.createElement("option");
+      placeholder.value = ""; placeholder.textContent = "— Chọn từ —"; select.append(placeholder);
+      item.options.forEach((option, optionIndex) => {
+        const choice = document.createElement("option");
+        choice.value = String(optionIndex); choice.textContent = option; select.append(choice);
+      });
+      const shift = (examIndex + 2 + index) % item.options.length;
+      const displayed = item.options.map((_, optionIndex) => item.options[(optionIndex + shift) % item.options.length]);
+      expectedChoices[select.dataset.answerKey] = (item.answer - shift + item.options.length) % item.options.length;
+      [...select.options].slice(1).forEach(option => option.remove());
+      displayed.forEach((option, optionIndex) => {
+        const choice = document.createElement("option");
+        choice.value = String(optionIndex); choice.textContent = option; select.append(choice);
+      });
+      select.value = saved[select.dataset.answerKey] || "";
+      wrap.append(select); row.append(wrap); fillSection.append(row);
     });
     questionRoot.append(fillSection);
 
-    const orderSection = card(4, "Sắp xếp từ thành câu", "Nhìn các cụm từ gợi ý rồi viết lại thành câu hoàn chỉnh.");
+    const orderSection = card(4, "Sắp xếp từ thành câu", `Sắp xếp các cụm từ rồi gõ lại thành câu hoàn chỉnh (${current.order.length} câu).`);
     current.order.forEach((item, index) => {
       const row = node("div", "exam-order-row");
       const chips = node("div", "exam-word-chips");
-      item.words.forEach(word => chips.append(node("span", "exam-word-chip", word)));
+      const words = [...item.words];
+      if (normalizeSentence(words.join("")) === normalizeSentence(item.answer)) words.reverse();
+      words.forEach(word => chips.append(node("span", "exam-word-chip", word)));
       const wrap = node("div", "exam-answer-wrap");
       const input = document.createElement("input");
       input.type = "text"; input.autocomplete = "off"; input.lang = "zh";
@@ -116,7 +142,7 @@
     });
     questionRoot.append(orderSection);
 
-    const essaySection = card(5, current.essay.title, "Bài viết khoảng 80 chữ Hán.");
+    const essaySection = card(5, current.essay.title, "Viết đoạn văn khoảng 80 chữ Hán theo chủ đề này.");
     essaySection.append(node("p", "exam-question-prompt", current.essay.prompt));
     const tips = node("div", "exam-writing-tips");
     const outline = node("div", "exam-writing-outline");
@@ -131,63 +157,65 @@
     vocab.append(vocabList);
     if (current.essay.vocabNote) vocab.append(node("small", "exam-hint", current.essay.vocabNote));
     tips.append(vocab); essaySection.append(tips);
-    const essayLabel = node("label", "exam-essay-label", "Bài viết của bạn");
-    essayLabel.htmlFor = "exam-essay";
+    const essayLabel = node("label", "exam-essay-label", "Bài viết của bạn"); essayLabel.htmlFor = "exam-essay";
     const essayWrap = node("div", "exam-essay-wrap");
     const essay = document.createElement("textarea");
     essay.id = "exam-essay"; essay.lang = "zh"; essay.dataset.answerKey = "essay";
     essay.placeholder = "请用汉语写一段话……"; essay.spellcheck = false; essay.maxLength = 3000;
     essay.value = saved.essay || "";
     const count = node("span", "exam-essay-count", `${hanCount(essay.value)} / 80 chữ Hán`);
-    essay.addEventListener("input", () => {
-      count.textContent = `${hanCount(essay.value)} / 80 chữ Hán`;
-      saveDraft();
-    });
-    essayWrap.append(essay, count); essaySection.append(essayLabel, essayWrap);
-    questionRoot.append(essaySection);
+    essay.addEventListener("input", () => { count.textContent = `${hanCount(essay.value)} / 80 chữ Hán`; saveDraft(); });
+    essayWrap.append(essay, count); essaySection.append(essayLabel, essayWrap); questionRoot.append(essaySection);
 
     questionRoot.querySelectorAll("[data-answer-key]:not(#exam-essay)").forEach(input => {
       input.addEventListener("input", saveDraft);
       input.addEventListener("change", saveDraft);
     });
   }
-  function checkExam() {
-    saveDraft();
-    isChecked = true;
+  function showMark(field, correct, answerText) {
+    const holder = field.closest(".exam-subquestion") || field.closest(".exam-answer-wrap");
+    if (!holder) return;
+    holder.querySelector(".exam-answer-feedback")?.remove();
+    holder.append(node("p", `exam-answer-feedback ${correct ? "is-correct" : "is-wrong"}`,
+      correct ? "Đúng" : `Chưa đúng · Đáp án: ${answerText}`));
+  }
+  function markQuestions(items, prefix) {
     let score = 0;
-    current.reading.forEach((item, index) => {
-      const selected = questionRoot.querySelector(`input[name="read-${index}"]:checked`);
-      const correct = Number(selected?.value) === item.answer;
+    items.forEach((item, index) => {
+      const key = `${prefix}-${index}`;
+      const field = questionRoot.querySelector(`[data-answer-key="${key}"]`);
+      const chosen = prefix === "fill"
+        ? field.value
+        : questionRoot.querySelector(`input[name="${key}"]:checked`)?.value;
+      const correct = chosen !== undefined && chosen !== "" && Number(chosen) === expectedChoices[key];
       if (correct) score++;
-      const target = questionRoot.querySelectorAll(".exam-option-list")[index];
-      target.parentElement.querySelector(".exam-answer-feedback")?.remove();
-      target.parentElement.append(node("p", `exam-answer-feedback ${correct ? "is-correct" : "is-wrong"}`,
-        correct ? "Đúng" : `Chưa đúng · Đáp án: ${item.options[item.answer]}`));
+      showMark(field, correct, item.options[item.answer]);
     });
-    current.fill.forEach((item, index) => {
-      const input = questionRoot.querySelector(`[data-answer-key="fill-${index}"]`);
-      const correct = input.value.trim() === item.answer;
-      if (correct) score++;
-      mark(`fill-${index}`, correct, item.answer);
-    });
+    return score;
+  }
+  function checkExam() {
+    saveDraft(); isChecked = true;
+    let score = markQuestions(current.reading.questions, "read");
+    score += markQuestions(current.response, "response");
+    score += markQuestions(current.fill, "fill");
     current.order.forEach((item, index) => {
-      const input = questionRoot.querySelector(`[data-answer-key="order-${index}"]`);
-      const normalize = text => text.replace(/\s+/gu, "").replace(/[？?]/gu, "?").replace(/[。．]/gu, ".");
-      const correct = normalize(input.value) === normalize(item.answer);
+      const field = questionRoot.querySelector(`[data-answer-key="order-${index}"]`);
+      const correct = normalizeSentence(field.value) === normalizeSentence(item.answer);
       if (correct) score++;
-      mark(`order-${index}`, correct, item.answer);
+      showMark(field, correct, item.answer);
     });
+    const total = current.reading.questions.length + current.response.length + current.fill.length + current.order.length;
     results.replaceChildren();
-    results.append(node("strong", "exam-result-score", `Số câu đúng phần 1–4: ${score} / 6`));
-    results.append(node("p", "", "Câu 5 là bài viết tự luận, chưa tính vào điểm tự chấm. Bạn có thể gửi riêng bài viết sang ChatGPT để nhận góp ý; không cần API."));
+    results.append(node("strong", "exam-result-score", `Số câu đúng phần 1–4: ${score} / ${total}`));
+    results.append(node("p", "", "Câu 5 là bài tự luận, không tính vào phần tự chấm. Bạn có thể tự gửi bài viết sang ChatGPT để nhận góp ý; trang không dùng API."));
     results.hidden = false;
     results.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   function essayPackage() {
     const essay = questionRoot.querySelector("#exam-essay").value.trim();
-    return `Hãy nhận xét bài viết tiếng Trung sơ cấp dưới đây bằng tiếng Việt. Đây là bài luyện theo đề cương; không yêu cầu giống hệt bài mẫu.\n\n` +
+    return `Hãy nhận xét bài viết tiếng Trung sơ cấp dưới đây bằng tiếng Việt. Đây là bài luyện theo đề cương; không yêu cầu giống hệt một bài mẫu.\n\n` +
       `Đề: ${current.title}\nChủ đề viết: ${current.essay.title}\nYêu cầu: ${current.essay.prompt}\n` +
-      `Tiêu chí: đúng yêu cầu và đủ ý; từ vựng phù hợp; ngữ pháp và trật tự từ; chữ viết và độ tự nhiên. Hãy đếm số chữ Hán, nêu điểm tốt, gợi ý sửa tối đa 5 lỗi theo dạng câu gốc → câu sửa → giải thích. Bài hướng tới khoảng 80 chữ Hán.\n\n` +
+      `Tiêu chí: đúng đề và đủ ý; từ vựng phù hợp; ngữ pháp và trật tự từ; chữ viết và độ tự nhiên. Hãy đếm số chữ Hán, nêu điểm tốt, gợi ý sửa tối đa 5 lỗi theo dạng câu gốc → câu sửa → giải thích. Bài hướng tới khoảng 80 chữ Hán.\n\n` +
       `BÀI LÀM:\n${essay}`;
   }
   async function copyEssayPackage() {
@@ -200,19 +228,17 @@
     }
   }
   function sendEssay() {
-    const essay = questionRoot.querySelector("#exam-essay").value.trim();
+    const essayField = questionRoot.querySelector("#exam-essay");
+    const essay = essayField.value.trim();
     if (!essay) {
-      questionRoot.querySelector("#exam-essay").focus();
-      questionRoot.querySelector("#exam-essay").setCustomValidity("Hãy viết bài trước khi gửi xin nhận xét.");
-      questionRoot.querySelector("#exam-essay").reportValidity();
-      return;
+      essayField.setCustomValidity("Hãy viết bài trước khi gửi xin nhận xét.");
+      essayField.reportValidity(); return;
     }
-    questionRoot.querySelector("#exam-essay").setCustomValidity("");
-    saveDraft(); packageField.value = essayPackage(); essayPanel.hidden = false;
+    essayField.setCustomValidity(""); saveDraft();
+    packageField.value = essayPackage(); essayPanel.hidden = false;
     $("exam-chatgpt-status").textContent = "Gói đề và bài viết đã được chuẩn bị.";
     window.open("https://chatgpt.com/", "_blank", "noopener,noreferrer");
-    copyEssayPackage();
-    essayPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+    copyEssayPackage(); essayPanel.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   exams.forEach((exam, index) => {
@@ -223,15 +249,19 @@
   examSelect.addEventListener("change", () => {
     saveDraft(); current = exams.find(exam => exam.id === examSelect.value) || exams[0]; render();
   });
+  questionRoot.addEventListener("input", () => {
+    if (isChecked) { results.hidden = true; isChecked = false; }
+  });
+  questionRoot.addEventListener("change", () => {
+    if (isChecked) { results.hidden = true; isChecked = false; }
+  });
   writingButton.addEventListener("click", () => {
-    writingSection.hidden = false; examSection.hidden = true;
-    $("writing-progress").hidden = false;
+    writingSection.hidden = false; examSection.hidden = true; $("writing-progress").hidden = false;
     writingButton.classList.add("active"); examButton.classList.remove("active");
     writingButton.setAttribute("aria-pressed", "true"); examButton.setAttribute("aria-pressed", "false");
   });
   examButton.addEventListener("click", () => {
-    writingSection.hidden = true; examSection.hidden = false;
-    $("writing-progress").hidden = true;
+    writingSection.hidden = true; examSection.hidden = false; $("writing-progress").hidden = true;
     writingButton.classList.remove("active"); examButton.classList.add("active");
     writingButton.setAttribute("aria-pressed", "false"); examButton.setAttribute("aria-pressed", "true");
   });
