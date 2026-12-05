@@ -78,7 +78,7 @@
     const count = hanCount(elements.answer.value);
     elements.count.textContent = `${count} / 150 chữ Hán${count >= 150 ? " · Đủ để xem mẫu" : ""}`;
     elements.sampleButton.disabled = count < 150;
-    elements.submitButton.disabled = count < 150;
+    elements.submitButton.disabled = !elements.answer.value.trim();
     elements.completeButton.disabled = count < 150;
   }
   function selectTopic(index) {
@@ -118,8 +118,9 @@
     elements.sample.scrollIntoView({ behavior: "smooth", block: "center" });
   });
   function makeSubmissionPackage(topic, answer) {
-    return `Hãy chấm bài viết tiếng Trung sơ cấp của tôi. Trả lời bằng tiếng Việt, thân thiện và cụ thể.\n\n` +
-      `Yêu cầu:\n- Đếm số chữ Hán trong bài và cho biết có đạt tối thiểu 150 chữ Hán không.\n- Chấm tổng điểm /100 theo 4 tiêu chí: đúng nội dung (25), từ vựng (25), ngữ pháp và chữ viết (25), diễn đạt tự nhiên (25).\n- Nhận xét điểm tốt, điểm cần sửa; nêu tối đa 5 lỗi quan trọng theo dạng câu gốc → câu sửa → giải thích.\n- Không bắt buộc bài viết giống hệt bài mẫu; chấp nhận cách diễn đạt khác nếu đúng nghĩa.\n- Nếu bài chưa đủ 150 chữ Hán, gợi ý ý tưởng để phát triển thêm.\n\n` +
+    const count = hanCount(answer);
+    return `Hãy chấm và nhận xét bài viết tiếng Trung sơ cấp của tôi. Trả lời bằng tiếng Việt, thân thiện, rõ ràng và cụ thể.\n\n` +
+      `Yêu cầu chấm bài:\n- Đếm số chữ Hán thực tế: bài có ${count} chữ Hán; cho biết đã đạt mốc tối thiểu 150 chữ chưa.\n- Chấm điểm tham khảo /100 theo 4 tiêu chí: đúng nội dung (25), từ vựng (25), ngữ pháp và chữ viết (25), diễn đạt tự nhiên (25). Nêu rõ đây là điểm tham khảo.\n- Nhận xét điểm tốt và điểm cần cải thiện.\n- Chỉ ra tối đa 5 lỗi quan trọng theo dạng: câu gốc → câu sửa → giải thích ngắn. Nếu bài có lỗi chính tả, dùng từ, ngữ pháp hoặc trật tự câu thì hãy nêu rõ.\n- Viết lại một bản đã sửa, giữ nguyên ý định của người viết và đánh dấu các thay đổi đáng chú ý.\n- Không bắt buộc bài viết giống hệt bài mẫu; chấp nhận cách diễn đạt khác nếu đúng nghĩa.\n- Nếu bài chưa đủ 150 chữ Hán, gợi ý các ý cụ thể để bổ sung.\n\n` +
       `CHỦ ĐỀ: ${topic.title}\n\nĐỀ TIẾNG VIỆT:\n${topic.translation}\n\n` +
       `BÀI MẪU THAM KHẢO (không cần chép y hệt):\n${topic.sample}\n\n` +
       `BÀI LÀM CỦA TÔI:\n${answer}`;
@@ -128,29 +129,41 @@
     const text = elements.submissionPackage.value;
     try {
       await navigator.clipboard.writeText(text);
-      elements.submissionStatus.textContent = "Đã sao chép gói bài làm. Hãy dán vào ChatGPT rồi bấm gửi.";
+      elements.submissionStatus.textContent = "Đã sao chép gói bài. Nếu ChatGPT chưa điền nội dung sẵn, hãy dán vào ô chat rồi bấm gửi.";
     } catch {
       elements.submissionPackage.focus(); elements.submissionPackage.select();
-      elements.submissionStatus.textContent = "Không tự sao chép được. Nội dung đã chọn sẵn; nhấn Ctrl+C rồi dán vào ChatGPT.";
+      elements.submissionStatus.textContent = "Không tự sao chép được. Nội dung đã chọn sẵn; trên điện thoại hãy chạm giữ để sao chép, rồi dán vào ChatGPT.";
     }
+  }
+  function openChatGPTWithPackage() {
+    const chatUrl = new URL("https://chatgpt.com/");
+    chatUrl.searchParams.set("q", elements.submissionPackage.value);
+    window.open(chatUrl.toString(), "_blank", "noopener,noreferrer");
   }
   elements.submitButton.addEventListener("click", async () => {
     const answer = elements.answer.value.trim();
     const count = hanCount(answer);
-    if (count < 150) {
-      elements.error.textContent = `Bài hiện có ${count} chữ Hán. Hãy viết ít nhất 150 chữ Hán trước khi nộp.`;
+    if (!answer) {
+      elements.error.textContent = "Hãy nhập bài viết trước khi gửi sang ChatGPT.";
       elements.error.hidden = false; elements.answer.focus(); return;
     }
+    elements.error.textContent = count < 150
+      ? `Bài hiện có ${count} chữ Hán, chưa đạt 150 chữ. Bạn vẫn có thể gửi để nhận góp ý và đề xuất bổ sung.`
+      : "";
+    elements.error.hidden = count >= 150;
     saveDraft();
-    elements.submissionPackage.value = makeSubmissionPackage(topics[current], answer);
+    const packageText = makeSubmissionPackage(topics[current], answer);
+    elements.submissionPackage.value = packageText;
     elements.submissionPanel.hidden = false;
-    elements.submissionStatus.textContent = "Bài đã được lưu trên thiết bị và đóng gói.";
-    window.open("https://chatgpt.com/", "_blank", "noopener,noreferrer");
+    elements.submissionStatus.textContent = "Đã đóng gói đề, bài mẫu, bài làm và yêu cầu nhận xét. Nếu ChatGPT không tự điền nội dung, hãy dán gói đã sao chép rồi bấm gửi.";
+    openChatGPTWithPackage();
     await copySubmissionPackage();
     elements.submissionPanel.scrollIntoView({ behavior: "smooth", block: "center" });
   });
   elements.copyPackageButton.addEventListener("click", copySubmissionPackage);
-  elements.openChatGPTButton.addEventListener("click", () => window.open("https://chatgpt.com/", "_blank", "noopener,noreferrer"));
+  elements.openChatGPTButton.addEventListener("click", () => {
+    openChatGPTWithPackage();
+  });
   elements.completeButton.addEventListener("click", () => {
     if (hanCount(elements.answer.value) < 150) {
       elements.error.textContent = "Hãy viết ít nhất 150 chữ Hán trước khi đánh dấu hoàn thành.";

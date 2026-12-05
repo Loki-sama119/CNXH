@@ -49,19 +49,19 @@
           <div class="vocab-wrap"><span class="vocab-label">GỢI Ý TỪ VỰNG</span><div id="vocab-list" class="vocab-list"></div></div>
         </div>
 
-        <div class="writing-heading"><label for="answer">Bài viết của bạn</label><span id="character-count">0 / 150 chữ Hán</span></div>
+        <div class="writing-heading"><label for="answer">Bài viết của bạn</label><div class="writing-count-note"><span id="character-count">0 / 150 chữ Hán</span><small>Bài dưới 150 chữ Hán vẫn gửi được để nhận góp ý.</small></div></div>
         <div class="editor-wrap"><textarea id="answer" lang="zh" placeholder="在这里写下你的中文……" spellcheck="false" maxlength="5000"></textarea><div class="editor-footer"><span>Gõ hoặc dán bài viết tiếng Trung của bạn</span><span class="autosave"><i></i> Tự lưu trên thiết bị</span></div></div>
 
         <div id="error-message" class="error-message" role="alert" hidden></div>
         <details id="sample-answer" class="sample-answer" hidden><summary>Xem bài mẫu tiếng Trung</summary><p id="sample-text" lang="zh"></p></details>
         <section id="submission-panel" class="submission-panel" hidden aria-live="polite">
           <strong id="submission-status">Bài đã lưu trên thiết bị.</strong>
-          <p>Dán nội dung đã sao chép vào ChatGPT rồi bấm gửi để nhận nhận xét. Bài chỉ được gửi khi bạn tự dán và gửi trong ChatGPT.</p>
+          <p>ChatGPT sẽ mở với gói đề và bài làm đã chuẩn bị. Nếu ô chat chưa được điền sẵn, hãy dán nội dung đã sao chép rồi bấm gửi.</p>
           <textarea id="submission-package" readonly aria-label="Nội dung yêu cầu chấm bài đã đóng gói"></textarea>
           <div class="submission-actions"><button id="copy-package-button" class="button button-secondary" type="button">Sao chép lại</button><button id="open-chatgpt-button" class="button button-primary" type="button">Mở ChatGPT</button></div>
         </section>
 
-        <div class="lesson-actions"><button id="previous-button" class="button button-secondary" type="button">← <span>Chủ đề trước</span></button><div class="action-right"><button id="clear-button" class="clear-button" type="button">Xóa bài</button><button id="sample-button" class="button button-secondary" type="button" disabled>Xem bài mẫu</button><button id="submit-button" class="button button-primary" type="button" disabled>Nộp để kiểm tra</button><button id="complete-button" class="button button-secondary" type="button" disabled>Đánh dấu đã luyện</button><button id="next-button" class="button button-secondary next-button" type="button"><span>Chủ đề tiếp</span> →</button></div></div>
+        <div class="lesson-actions"><button id="previous-button" class="button button-secondary" type="button">← <span>Chủ đề trước</span></button><div class="action-right"><button id="clear-button" class="clear-button" type="button">Xóa bài</button><button id="sample-button" class="button button-secondary" type="button" disabled>Xem bài mẫu</button><button id="submit-button" class="button button-primary" type="button" disabled>Gửi sang ChatGPT</button><button id="complete-button" class="button button-secondary" type="button" disabled>Đánh dấu đã luyện</button><button id="next-button" class="button button-secondary next-button" type="button"><span>Chủ đề tiếp</span> →</button></div></div>
       </section>
     </div>
     </div>
@@ -94,7 +94,7 @@
 
     <footer class="page-footer"><span>HỌC CHẬM MÀ CHẮC</span><span>一字一句，慢慢进步。</span></footer>
   </main>
-  <dialog id="help-dialog" class="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Đóng">×</button><span class="eyebrow">CÁCH LUYỆN TẬP</span><h2>Viết và luyện đề cương.</h2><p>Trong mục Luyện viết, chọn một chủ đề và viết lại bằng tiếng Trung. Bài làm được lưu trên thiết bị.</p><p>Trong mục Luyện đề cương, chọn một trong các đề theo ma trận: đọc hiểu, điền từ, sắp xếp câu và viết khoảng 80 chữ Hán. Phần câu 1–4 được chấm ngay trên web. Muốn nhận xét bài viết, bạn có thể tự sao chép gói bài sang ChatGPT; trang không tự gửi nội dung và không dùng API tính phí.</p><button class="button button-primary dialog-ok">Đã hiểu</button></form></dialog>
+  <dialog id="help-dialog" class="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Đóng">×</button><span class="eyebrow">CÁCH LUYỆN TẬP</span><h2>Viết và luyện đề cương.</h2><p>Trong mục Luyện viết, chọn một chủ đề và viết lại bằng tiếng Trung. Bài làm được lưu trên thiết bị. Bạn có thể gửi bài sang ChatGPT để nhận xét bất cứ lúc nào; đủ 150 chữ Hán mới mở bài mẫu và đánh dấu hoàn thành.</p><p>Trong mục Luyện đề cương, chọn một đề theo ma trận: đọc hiểu, điền từ, sắp xếp câu và viết khoảng 80 chữ Hán. Phần khách quan được chấm ngay trên web. Bài tự luận được đóng gói để bạn tự gửi cho ChatGPT; trang không dùng API tính phí.</p><button class="button button-primary dialog-ok">Đã hiểu</button></form></dialog>
   <script src="topics.js"></script>
   <script src="script.js"></script>
   <script src="exam-bank.js"></script>

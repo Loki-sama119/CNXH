@@ -221,11 +221,16 @@
   async function copyEssayPackage() {
     try {
       await navigator.clipboard.writeText(packageField.value);
-      $("exam-chatgpt-status").textContent = "Đã sao chép gói đề và bài viết. Hãy dán vào ChatGPT rồi bấm gửi.";
+      $("exam-chatgpt-status").textContent = "Đã sao chép gói đề và bài viết. Nếu ChatGPT chưa điền sẵn, hãy dán vào ô chat rồi bấm gửi.";
     } catch {
       packageField.focus(); packageField.select();
-      $("exam-chatgpt-status").textContent = "Không tự sao chép được. Nội dung đã chọn sẵn; nhấn Sao chép rồi dán vào ChatGPT.";
+      $("exam-chatgpt-status").textContent = "Không tự sao chép được. Nội dung đã chọn sẵn; trên điện thoại hãy chạm giữ để sao chép, rồi dán vào ChatGPT.";
     }
+  }
+  function openChatGPTWithPackage() {
+    const chatUrl = new URL("https://chatgpt.com/");
+    chatUrl.searchParams.set("q", packageField.value);
+    window.open(chatUrl.toString(), "_blank", "noopener,noreferrer");
   }
   function sendEssay() {
     const essayField = questionRoot.querySelector("#exam-essay");
@@ -237,7 +242,8 @@
     essayField.setCustomValidity(""); saveDraft();
     packageField.value = essayPackage(); essayPanel.hidden = false;
     $("exam-chatgpt-status").textContent = "Gói đề và bài viết đã được chuẩn bị.";
-    window.open("https://chatgpt.com/", "_blank", "noopener,noreferrer");
+    $("exam-chatgpt-status").textContent = "Đã đóng gói đề và bài làm. Nếu ChatGPT chưa điền sẵn nội dung, hãy dán gói đã sao chép rồi bấm gửi.";
+    openChatGPTWithPackage();
     copyEssayPackage(); essayPanel.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
@@ -268,6 +274,8 @@
   $("check-exam-button").addEventListener("click", checkExam);
   $("send-exam-essay-button").addEventListener("click", sendEssay);
   $("copy-exam-package-button").addEventListener("click", copyEssayPackage);
-  $("open-exam-chatgpt-button").addEventListener("click", () => window.open("https://chatgpt.com/", "_blank", "noopener,noreferrer"));
+  $("open-exam-chatgpt-button").addEventListener("click", () => {
+    openChatGPTWithPackage();
+  });
   render();
 })();
